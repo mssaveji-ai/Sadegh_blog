@@ -1,0 +1,32 @@
+{% extends "editorial/base.html" %}
+{% load thumbnail %}
+
+{% block title %}
+Article Detail
+{% endblock title %}	
+{% block content %}					
+								<header id="header">
+									<ul class="icons">
+										<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
+										<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
+										<li><a href="#" class="icon brands fa-snapchat-ghost"><span class="label">Snapchat</span></a></li>
+										<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+										<li><a href="#" class="icon brands fa-medium-m"><span class="label">Medium</span></a></li>
+									</ul>
+								</header>
+
+							
+								<section>
+									<header class="main">
+										<h1>{{post.title}}</h1>
+										    {% thumbnail post.image "1000x550" quality=100 crop="center" as im %}
+										        <img src="{{im.url}}" alt="{{post.title}}">
+									</header>
+									    <div class="special container">
+									        <h2>{{post.short_description}}</h2>
+										</div>
+										<div class="special container">
+									       <h4>{{post.text}}</h4>
+										</div>
+								</section>
+{% endblock content %}	

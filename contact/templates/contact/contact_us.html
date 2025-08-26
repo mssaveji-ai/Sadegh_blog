@@ -1,0 +1,101 @@
+{% extends 'editorial/base.html' %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+
+<header class="special container" id="header2">
+    <h2>Contact Information</h2>      
+</header> 
+
+<section>
+    <div class="row">
+        <div class="col-6 col-12-small">
+            <h3 class="contact-header">Contact Details</h3>
+            <ul class="contact-info">
+                <li><i class="icon fa-envelope contact-icon"></i> Email: ms.saveji@gmail.com</li>
+                <li><i class="icon fa-phone contact-icon"></i> Phone: +98 9107733742</li>
+                <li><i class="icon fa-map-marker contact-icon"></i> Address: 123 Sample St, Tehran, Iran</li>
+            </ul>
+        </div>
+        
+        <div class="col-6 col-12-small">
+            <h3 class="contact-header">Working Hours</h3>
+            <ul class="contact-info">
+                <li><i class="icon fa-clock-o contact-icon"></i> Saturday to Wednesday: 8:00 AM - 4:00 PM</li>
+                <li><i class="icon fa-clock-o contact-icon"></i> Thursday: 8:00 AM - 12:00 PM</li>
+                <li><i class="icon fa-times-circle contact-icon"></i> Friday: Closed</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="contact-form">
+     {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class='custom-alert {{message.tags}}'>
+            {{message}}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %} 
+    <h2 class="contact-header">Contact Form</h2>
+    <form method="post" action="{% url 'contact-us' %}">
+        {% csrf_token %}
+        <div class="row gtr-uniform">
+            <div class="col-6 col-12-xsmall">
+                {{form.fullname.label_tag}}
+                {{form.fullname}}
+            </div>
+            <div class="col-6 col-12-xsmall">
+                {{form.email.label_tag}}
+                {{form.email}}
+            </div>
+            
+            <div class="col-12">
+                {{form.subject.label_tag}}
+                {{form.subject}}
+            </div>
+            
+            <div class="col-12">
+                {{form.text.label_tag}}
+                {{form.text}}
+            </div>
+            
+            <div class="col-12 button-container">
+                <ul class="actions">
+                    <li><input type="submit" value="Send Message" class="button primary btn-primary " /></li>
+                    <li><input type="reset" value="Reset" class="button btn-reset" /></li>
+                </ul>
+            </div> 
+
+        </div>
+    </form>
+</section>
+
+
+<section>
+    <h2 class="contact-header">Our Location</h2>
+    <div class="map-responsive"> 
+        {% comment %} <iframe
+            src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d202.47306447404466!2d51.37750386825647!3d35.71222163014024!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1752576368161!5m2!1sen!2sus&markers=color:green%7Clabel:A%7C35.71222163014024,51.37750386825647&markers=color:red%7Clabel:B%7C35.710000,51.380000"
+            width="600"
+            height="450"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe> {% endcomment %}
+        <iframe
+           src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d202.47306447404466!2d51.37750386825647!3d35.71222163014024!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1752576368161!5m2!1sen!2sus&markers=color:green%7C35.71222163014024,51.37750386825647"
+           width="300"
+           height="250"
+           style="border:0;"
+           allowfullscreen=""
+           loading="lazy"
+           referrerpolicy="no-referrer-when-downgrade">
+        </iframe> 
+    </div>
+</section>
+{% endblock %}

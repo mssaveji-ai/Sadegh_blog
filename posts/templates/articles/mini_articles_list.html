@@ -1,0 +1,72 @@
+{% extends "editorial/base.html" %}
+{% load thumbnail %}
+
+{% block title %}
+    Mini Posts list
+{% endblock title %}
+
+{% block content %}
+
+    <div id="page-wrapper">
+      
+      <header class="special container" id="header2">
+          <h2>Our Mini Posts</h2>
+          
+      </header> 
+
+      <!-- Main -->
+      <article id="main">
+        <header class="special container push-down">
+        </header> 
+        {% if category %}
+            <div class="col-12">
+                <h2>{{category.title}}</h2>
+            </div>
+        {% endif %}
+        <section class="wrapper style4 container">
+          <div class="row">
+            <div class="col-12">
+              <section>
+
+                <!-- Articles Loop -->
+                <div class="row">
+                    {% if object_list %}
+                      {% for minipost in object_list %}
+                        <div class="col-6 col-12-mobile">
+                          <section class="box feature">
+                            {% thumbnail minipost.image '450x300' quality=100 crop='center' as im %}
+                              <img src="{{im.url}}" alt="" />
+                            <h3>{{minipost.title}}</h3>
+                            <p>{{minipost.short_description}}</p>
+                          </section>
+                        </div>
+                      {% endfor %}
+                    {% else %}
+                      <div class="col-12">
+                        <h2>No Mini Posts found</h2>
+                      </div>
+                    {% endif %}
+                <div class="clearfix" >
+                     <ul class="pagination">
+                         {% if page_obj.has_previous %}
+                            <li><a href="?page={{ page_obj.previous_page_number }}">Before</a></li>
+                         {% endif %}
+                         {% for page_num in paginator.page_range %}
+                            <li class="{% if page_num == page_obj.number %} active {% endif %}">
+                                <a href="?page={{page_num}}">{{page_num}}</a>
+                            </li>
+                         {% endfor %}
+                         {% if page_obj.has_next %}
+                            <li><a href="?page={{page_obj.previous_next_number}}"> Next </a></li>
+                         {% endif %}
+                     </ul>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </article>
+
+    </div>
+
+{% endblock content %} 
